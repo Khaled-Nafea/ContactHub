@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ContactHub - Smart Contact Manager</title>
+    <link rel="icon" href="image/favicon.png">
+     <link rel="stylesheet" href="CSS/bootstrap.min.css">
+     <link rel="stylesheet" href="CSS/all.min.css">
+     <link rel="stylesheet" href="CSS/style.css">
+</head>
+<body class="bg-my-tertiary">
+
+  <!-- /*navbar*/ -->
+
+<nav class="my-nav navbar navbar-expand-lg">
+    <div class="container">
+        <div class="nav-logo d-flex align-items-center">
+        <div class="nav-icon me-3 d-flex justify-content-center align-items-center bg-purple-gradient rounded-4 p-3 fs-5 text-my-primary">
+          <i class="fa-solid fa-address-book"></i>
+        </div>
+        <div class="brand-text d-flex flex-column">
+          <h1 class="fs-4 text-my-primary m-0 fw-bold">Contact<span>Hub</span></h1>
+          <p class="text-my-secondary m-0">Smart Contact Manager</p>
+        </div>
+        </div>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0 pt-md-3 pt-lg-0 mt-md-3 mt-lg-0">
+                <li class="nav-item nav-item-1 d-flex me-4 align-items-center mb-md-3 mb-lg-0 bg-purple-gradient rounded-3">
+                   <button class="spical-btn"><i class="fa-solid fa-plus"></i> <span>Add Contact</span></button>
+                </li>
+                <li class="nav-item me-4 fs-6 d-flex align-items-center mb-md-3 mb-lg-0">
+                   <button><i class="fa-solid fa-bell"></i></button>
+                </li>
+                <li class="nav-item me-4 fs-6 text-my-secondary d-flex align-items-center mb-md-3 mb-lg-0">
+                   <button><i class="fa-solid fa-gear"></i></button>
+                </li>
+                <li class="nav-item fs-6 text-my-secondary">
+                  <img src="image/avatar-3.jpg" alt="avatar-3" class="rounded-3">
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<section id="All-sections">
+   
+ <!-- /* Top section*/ -->
+<div id="top-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-sm-6 col-lg-4">
+                <div class="top-item rounded-4">
+                    <div class="top-icon bg-my-blue d-flex justify-content-center align-items-center text-my-primary">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <div class="top-text" >
+                        <p class="mb-0 text-my-secondary fw-bold">TOTAL</p>
+                        <p class="mb-0 text-my-primary fs-4 fw-bold" id="total">0</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-lg-4">
+                <div class="top-item rounded-4">
+                    <div class="top-icon bg-my-yellow d-flex justify-content-center align-items-center text-my-primary">
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <div class="top-text">
+                        <p class="mb-0 text-my-secondary fw-bold">Favorites</p>
+                        <p class="mb-0 text-my-primary fs-4 fw-bold" id="favorite-number">0</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-lg-4">
+                <div class="top-item rounded-4">
+                    <div class="top-icon bg-my-red d-flex justify-content-center align-items-center text-my-primary">
+                        <i class="fa-solid fa-heart-pulse"></i>
+                    </div>
+                    <div class="top-text">
+                        <p class="mb-0 text-my-secondary fw-bold">EMERGENCY</p>
+                        <p class="mb-0 text-my-primary fs-4 fw-bold" id="emergency-number">0</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Bottom section -->
+<div id="bottom-section" class="mt-5">
+    <div class="container d-flex gap-5 my-bottom">
+        <!--  Left  -->
+        <div class="left-section">
+        <!--  Left Text  -->
+            <div class="left-text">
+                <h2 class="text-my-primary fw-bold">All Contacts</h2>
+                <p class="text-my-secondary">Manage and organize your 5 contacts</p>
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="search-bar" placeholder="Search by name, phone, or email..." class="rounded-3">
+                </div>
+            </div>
+        <!--   Left grid  -->
+            <div id="my-grid">
+                <div class="row" id="my-row">
+                   
+                </div>
+            </div>
+        </div>
+        <!--  Right  -->
+        <div class="right-section">
+            <div class="favorites-card rounded-4 mb-4">
+                <div class="card-header bg-orange-gradient">
+                    <div class="icon rounded-3 bg-my-yellow">
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <div class="text">
+                        <h3 class="text-my-primary">Favorites</h3>
+                        <p class="text-my-secondary">Quick access to starred contacts</p>
+                    </div>
+                </div>
+                <div class="card-body" id="No-Data-F">
+                    <p>No favorites yet</p>
+                </div>
+
+                 <div class="contact-info d-none" id="contact-info-F">
+                    <div class="row gy-3" id="rowOfFavorite">
+                       
+                    </div>
+                </div>
+            </div>
+            <div class="favorites-card rounded-4 ">
+                <div class="card-header bg-my-qurmozy">
+                    <div class="icon rounded-3 bg-my-red">
+                        <i class="fa-solid fa-heart-pulse"></i>
+                    </div>
+                    <div class="text">
+                        <h3 class="text-my-primary">Emergency</h3>
+                        <p class="text-my-secondary">Important contacts for urgent calls</p>
+                    </div>
+                </div>
+                <div class="card-body" id="No-Data-E">
+                    <p>No emergency contacts</p>
+                </div>
+                <div class="contact-info d-none" id="contact-info-E">
+                    <div class="row gy-3" id="rowOfEmergency">
+                       
+                    </div>
+                </div>
+        </div>
+    </div>
+</div>
+</div>
+</section>
+
+<div id="addContactOverlay" class="overlay d-none">
+    <div class="add-contact-modal overflow-auto">
+        <div class="modal-header">
+            <h3>Add New Contact</h3>
+            <button id="closeModal"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+
+        <div class="modal-body">
+            <div class="avatar">
+                <div class="avatar-circle">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+                <input type="file" id="photoInput" accept="image/*" style="display: none;">
+                <button class="change-photo">
+                    <i class="fa-solid fa-camera"></i> Change Photo
+                </button>
+            </div>
+
+            <div class="form-group">
+                <label id="nameLabel">Full Name <span>*</span></label>
+                <input oninput="nameRegexValidation()" type="text" placeholder="Enter full name" id="fullName">
+                <p id="nameRegexErorr" class="text-danger d-none">
+                    Name should contain only letters and spaces (2-50 characters)
+                </p>
+            </div>
+
+            <div class="form-group">
+                <label>Phone Number <span>*</span></label>
+                <input oninput="phoneRegexValidation()" type="text" placeholder="e.g., 01012345678" id="phone">
+                <p id="phoneRegexErorr" class="text-danger d-none">
+                    Please enter a valid Egyptian phone number
+                </p>
+            </div>
+
+            <div class="form-group">
+                <label>Email Address</label>
+                <input oninput="emailRegexValidation()" type="email" placeholder="name@example.com" id="email">
+                <p id="emailRegexErorr" class="text-danger d-none">
+                    Please enter a valid email address
+                </p>
+            </div>
+
+            <div class="form-group">
+                <label>Address</label>
+                <input type="text" placeholder="Enter address" id="location">
+            </div>
+
+            <div class="form-group">
+                <label for="category">Group</label>
+                <select id="category">
+                    <option>Select a group</option>
+                    <option>Family</option>
+                    <option>Friends</option>
+                    <option>Work</option>
+                    <option>School</option>
+                    <option>Other</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="notes">Notes</label>
+                <textarea type="text" placeholder="Add notes about this contact" class="my-textarea" id="notes"></textarea>
+            </div>
+            <div class="my-checkbox d-flex align-items-center gap-3">
+                <label id="label-favorite" class="d-flex align-items-center gap-2">
+                    <input type="checkbox" id="favorite">
+                    <span class="text-my-secondary"><i class="fa-solid fa-star"></i> Favorite</span>
+                </label>
+                <label id="label-emergency" class="d-flex align-items-center gap-2">
+                    <input type="checkbox" id="emergency">
+                    <span class="text-my-secondary"><i class="fa-solid fa-heart-pulse"></i> Emergency</span>
+                </label>
+            </div>
+            <div class="form-group d-flex gap-3 justify-content-center">
+                <button id="form-cancel">Cancel</button>
+                <button type="button" id="saveBtn" class="form-add bg-purple-gradient"><i class="fa-solid fa-floppy-disk"></i> Save Contact</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="DeleteOverlay" class="overlay d-none">
+    <div class="delet-contact-modal text-center">
+        <div class="delet-alert m-auto d-flex align-items-end justify-content-center">
+            <div class="sign">!</div>
+        </div>
+        <div class="delet-header">
+            <h3 class="text-my-primary">Delete Contact ?</h3>
+        </div>
+        <div class="delet-body">
+            <p class="text-my-secondary">Are you sure you want to delete yahoo? This action cannot be undone.</p>
+        </div>
+        <div class="delet-footer d-flex justify-content-center gap-3">
+            <button id="deleteCardBtn" class="btn btn-danger">Yes, Delete it</button>
+            <button id="closeDeleteModal" class="btn btn-secondary">Cancel</button>
+        </div>
+    </div>
+</div>
+    
+<div id="error" class="overlay d-none">
+<div class="modal-box text-center">
+    <div class="box-icon error">
+        <i class="fa-solid fa-xmark"></i>
+    </div>
+
+    <h3 class="text-my-primary mt-3">Duplicate Phone Number</h3>
+
+    <p class="text-my-secondary">
+        A contact with this phone number already exists:
+        <br>
+        <strong>Ahmed</strong>
+    </p>
+
+    <button class="btn btn-primary mt-3" id="closeErrorModal">OK</button>
+</div>
+</div>
+
+<div id="missingNameAlert" class="overlay d-none">
+<div class="modal-box text-center">
+    <div class="box-icon error">
+        <i class="fa-solid fa-xmark"></i>
+    </div>
+
+    <h3 class="text-my-primary mt-3">Missing Name</h3>
+
+    <p class="text-my-secondary">
+        Please enter a name for this contact.
+    </p>
+
+    <button class="btn btn-primary mt-3" id="closeMissNameBtn">OK</button>
+</div>
+</div>
+
+<div id="missingPhoneAlert" class="overlay d-none">
+<div class="modal-box text-center">
+    <div class="box-icon error">
+        <i class="fa-solid fa-xmark"></i>
+    </div>
+
+    <h3 class="text-my-primary mt-3">Missing Phone Number</h3>
+
+    <p class="text-my-secondary">
+        Please enter a phone number.
+    </p>
+
+    <button class="btn btn-primary mt-3" id="closeMissPhoneBtn">OK</button>
+</div>
+</div>
+
+<div id="missingEmailAlert" class="overlay d-none">
+    <div class="modal-box text-center">
+    <div class="box-icon error">
+        <i class="fa-solid fa-xmark"></i>
+    </div>
+
+    <h3 class="text-my-primary mt-3">Invalid Email</h3>
+
+    <p class="text-my-secondary">
+        Please enter a valid email address
+    </p>
+
+    <button class="btn btn-primary mt-3" id="closeMissEmailBtn">OK</button>
+</div>
+</div>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</body>
+</html> 
